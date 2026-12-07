@@ -35,14 +35,14 @@
   for (const t of TOPICS) for (const w of t.words) { w._topic = t.id; w._topicLabel = t.label; w._uid = `${t.id}/${w.id}`; }
   // 「元素週期表」（type: "periodic"）以週期表呈現，不做成詞彙卡，也不併入「所有詞彙」。
   const isPeriodic = t => Boolean(t) && t.type === 'periodic';
-  // 「科學實驗語句練習」（type: "reading"）：逐句練習，每句一個音檔，另有「聆聽全文」。同樣不併入「所有詞彙」。
+  // 「語句練習」（type: "reading"）：逐句練習，每句一個音檔，另有「聆聽全文」。同樣不併入「所有詞彙」。
   const isReading = t => Boolean(t) && t.type === 'reading';
   const ALL_TOPIC = { id: 'all', label: '所有詞彙', groups: [], words: TOPICS.filter(t => !t.type).flatMap(t => t.words) };
   const TOPIC_TABS = [ALL_TOPIC, ...TOPICS];
   // 主題列與標題下方顯示的名稱：詞彙主題加上「詞彙」兩字。
   const tabLabel = t => t.id === 'all' || t.type ? t.label : `${t.label}詞彙`;
   const tabCount = t => isReading(t) ? (t.passages || []).length : t.words.length;
-  const state = { topic: TOPIC_TABS.some(t => t.id === wantedTopic) ? wantedTopic : TOPICS[0].id, dialect: 'hailu', toneMode: 'value', view: 'card', group: 'all', idx: 0, shown: false, showAll: false, fontUp: 1, el: 1, ptCat: '', passage: 0 };
+  const state = { topic: TOPIC_TABS.some(t => t.id === wantedTopic) ? wantedTopic : TOPICS[0].id, dialect: 'hailu', toneMode: 'shape', view: 'card', group: 'all', idx: 0, shown: false, showAll: false, fontUp: 1, el: 1, ptCat: '', passage: 0 };
   const topic = () => TOPIC_TABS.find(t => t.id === state.topic) || TOPICS[0];
   const specialView = t => isPeriodic(t) ? 'ptable' : isReading(t) ? 'reading' : '';
   if (specialView(topic())) state.view = specialView(topic());
@@ -242,7 +242,7 @@
     if (state.view === 'card') renderCard(); else if (state.view === 'list') renderList(); else if (state.view === 'ptable') renderPtable(); else if (state.view === 'reading') renderReading(); else renderExtra();
   }
 
-  /* ── 科學實驗語句練習：每句一列（漢字、拼音、播放鈕），上方是「聆聽全文」。
+  /* ── 語句練習：每句一列（漢字、拼音、播放鈕），上方是「聆聽全文」。
      音檔檔名：〔篇〕-〔句，兩位數〕，全文是〔篇〕-full；清單在 audio-manifest.js 的 read 主題。 ── */
   const readKey = (pid, name, dialect) => {
     const set = AUDIO && AUDIO.topics && AUDIO.topics[topic().id], key = `${pid}-${name}`;
@@ -251,6 +251,7 @@
   function renderReading() {
     const p = (topic().passages || [])[state.passage]; if (!p) return;
     $('readingTitle').textContent = p.title;
+    $('readingView').style.setProperty('--n', Math.max(p.lines.length, 5));   // 列高依句數分配：句數少的篇字大一些，句數多的篇也盡量排進一個畫面
     $('readingDialect').textContent = DIALECTS[state.dialect];
     const full = readKey(p.id, 'full', state.dialect);
     $('readingFull').innerHTML = full ? `<button type="button" class="audio-btn reading-full" data-audio-key="${esc(full)}" title="從頭到尾播放整篇"><span aria-hidden="true">▶</span> 聆聽全文</button>` : '';

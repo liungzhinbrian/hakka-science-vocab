@@ -14,7 +14,7 @@
        image    圖片（選填）{ src: "assets/images/檔名.jpg", credit: "來源", url: "來源網址（選填）" }
    ─ 主題可以另外帶一個補充區（extras），放參考圖；目前只有「傳統醫學與養生」有。
    ─ 新增主題：在 topics 加一段 { id: "英文代號", label: "顯示名稱", groups: [], words: [ … ] }。
-   ─ 「科學實驗語句練習」（type: "reading"）：passages 是各篇，lines 是各句；每句有 hailu／sixian 的漢字與調值拼音。
+   ─ 「語句練習」（type: "reading"）：passages 是各篇，lines 是各句；每句有 hailu／sixian 的漢字與調值拼音。
        音檔檔名是「篇-句」（例如 1-03），全文是「篇-full」，放在 assets/audio/read/〔腔調〕/。
    ─ 詞彙可加 figure（示意圖的代號，圖本身在 figures.js），詞彙卡的漢字旁會出現這張圖，例如高錳酸鉀的結構式。
    ─ 詞彙可加 aka（又稱）：{ han, hailu, sixian }，卡片會多一行「又稱」；它的音檔用「編號-alt」。
@@ -31,7 +31,7 @@ window.VOCAB_DATA = {
   term: "115 學年度第一學期　客語結合十二年國教校訂課程",
   teachers: "授課教師：葉鈞喬老師、黃勤展老師",
   credit: "網頁編修／客華校訂／語音資料：曾櫳震老師",
-  version: "V2.3.3",   // 每次改版請更新，並在 CHANGELOG.md 與 versions.html 各加一筆
+  version: "V2.3.4",   // 每次改版請更新，並在 CHANGELOG.md 與 versions.html 各加一筆
   legend: [
     "客語漢字：優先使用教育部客語推薦用字表之漢字，若無則從俗暫用。",
     "客語拼音：以教育部辭典為主。資料以調值記錄，網站可切換顯示調值或調型符號。",
@@ -717,17 +717,17 @@ window.VOCAB_DATA = {
         meaning: "數據" }
       ]
     },
-    /* ════════ 科學實驗語句練習（2 篇）════════ */
+    /* ════════ 語句練習（4 篇）════════ */
     {
       id: "read",
-      label: "科學實驗語句練習",
+      label: "語句練習",
       type: "reading",       // 逐句練習：每句一個音檔，另有「聆聽全文」；不做成詞彙卡，也不併入「所有詞彙」
       groups: [],
       words: [],
       passages: [
         { id: 1, title: "科學實驗語句練習1", lines: [
           { id: 1, hailu: { han: "燒杯肚有高錳酸鉀", pinyin: "shau53 bui53 du24 rhiu53 go53 men24 son53 gab5" }, sixian: { han: "燒杯肚有高錳酸鉀", pinyin: "seu24 bi24 du31 iu24 go24 men31 son24 gab2" } },
-          { id: 2, hailu: { han: "這係鹼性、這係中性、這係酸性", pinyin: "lia24 he11 giam24 sin11、lia24 he11 zhung53 sin11、lia24 he11 son53 sin11" }, sixian: { han: "這係鹼性、這係中性、這係酸性", pinyin: "lia31 he55 giam31 xin55、lia31 he55 zung24 xin55、lia31 he55 son24 xin55" } },
+          { id: 2, hailu: { han: "這係鹼性、這係中性、這係酸性", pinyin: "lia24 he11 giam24 sin11、lia24 he11 zhung53 sin11、lia24 he11 son53 sin11" }, sixian: { han: "這係鹼性、這係中性、這係酸性", pinyin: "ia31 he55 giam31 xin55、ia31 he55 zung24 xin55、ia31 he55 son24 xin55" } },
           { id: 3, hailu: { han: "接下來加入擂茶樣本", pinyin: "ziab5 ha53 loi55 ga53 ngib2 lui55 ca55 rhong33 bun24" }, sixian: { han: "接下來加入擂茶樣本", pinyin: "jiab2 ha24 loi11 ga24 ngib5 lui11 ca11 iong55 bun31" } },
           { id: 4, hailu: { han: "觀察色水个變化", pinyin: "gon53 cad5 sed5 shui24 gai11 bien11 fa11" }, sixian: { han: "觀察色水个變化", pinyin: "gon24 cad2 sed2 sui31 ge55 bien55 fa55" } },
           { id: 5, hailu: { han: "鹼性變做青色", pinyin: "giam24 sin11 bien11 zo11 ciang53 sed5" }, sixian: { han: "鹼性變做青色", pinyin: "giam31 xin55 bien55 zo55 qiang24 sed2" } },
@@ -741,6 +741,22 @@ window.VOCAB_DATA = {
           { id: 3, hailu: { han: "水倒落去、鹽酸倒落去。", pinyin: "shui24 do24 log2 hi11、rham55 son53 do24 log2 hi11" }, sixian: { han: "水倒落去、鹽酸倒落去。", pinyin: "sui31 do31 log5 hi55、iam11 son24 do31 log5 hi55" } },
           { id: 4, hailu: { han: "開始分析：無色變茄色。", pinyin: "koi53 shi24 fun53 sid5：mo55 sed5 bien11 kio55 sed5" }, sixian: { han: "開始分析：無色變茄色。", pinyin: "koi24 sii31 fun24 xid2：mo11 sed2 bien55 kio11 sed2" } },
           { id: 5, hailu: { han: "完成，滴定終點。", pinyin: "van55 shin55，did5 tin33 zhung53 diam24" }, sixian: { han: "完成，滴定終點。", pinyin: "van11 siin11，did2 tin55 zung24 diam31" } },
+          { id: 6, hailu: { han: "承蒙大家。", pinyin: "shin55 mung55 tai33 ga53" }, sixian: { han: "承蒙大家。", pinyin: "siin11 mung11 tai55 ga24" } }
+        ] },
+        { id: 3, title: "生活中的科學1　擂茶製作步驟", lines: [
+          { id: 1, hailu: { han: "擂鉢，茶米倒落去；擂棍，磨粉。", pinyin: "lui55 bad5，ca55 mi24 do24 log2 hi11；lui55 gun11，mo55 fun24" }, sixian: { han: "擂鉢，茶米倒落去；擂棍，磨粉。", pinyin: "lui11 bad2，ca11 mi31 do31 log5 hi55；lui11 gun55，mo11 fun31" } },
+          { id: 2, hailu: { han: "加入麻仔，擂出油，萃取。", pinyin: "ga53 ngib2 ma55 er55，lui55 chud5 rhiu55，cui11 ci24" }, sixian: { han: "加入麻仔，擂出油，萃取。", pinyin: "ga24 ngib5 ma11 e31，lui11 cud2 iu11，cui55 qi31" } },
+          { id: 3, hailu: { han: "地豆、抹茶粉，四種材料，擂，客家精神。", pinyin: "ti33 teu33、mad5 ca55 fun24，si11 zhung24 coi55 liau33，lui55，hag5 ga53 zin53 shin55" }, sixian: { han: "地豆、抹茶粉，四種材料，擂，客家精神。", pinyin: "ti55 teu55、mad2 ca11 fun31，xi55 zung31 coi11 liau55，lui11，hag2 ga24 jin24 siin11" } },
+          { id: 4, hailu: { han: "滾水，沖，攪攪仔。", pinyin: "gun24 shui24，chung53，giau53 giau53 er55" }, sixian: { han: "滾水，沖，攪攪仔。", pinyin: "gun31 sui31，cung24，giau11 giau11 e31" } },
+          { id: 5, hailu: { han: "濾紙，樣本完成。", pinyin: "li33 zhi24，rhong33 bun24 van55 shin55" }, sixian: { han: "濾紙，樣本完成。", pinyin: "li55 zii31，iong55 bun31 van11 siin11" } },
+          { id: 6, hailu: { han: "承蒙大家。", pinyin: "shin55 mung55 tai33 ga53" }, sixian: { han: "承蒙大家。", pinyin: "siin11 mung11 tai55 ga24" } }
+        ] },
+        { id: 4, title: "生活中的科學2　擂茶特性推銷", lines: [
+          { id: 1, hailu: { han: "來買擂茶，這係杯仔。", pinyin: "loi55 mai53 lui55 ca55，lia24 he11 bui53 er55" }, sixian: { han: "來買擂茶，這係杯仔。", pinyin: "loi11 mai24 lui11 ca11，ia31 he55 bi24 e31" } },
+          { id: 2, hailu: { han: "擂茶有甜个，乜有鹹个。", pinyin: "lui55 ca55 rhiu53 tiam55 gai11，me33 rhiu53 ham55 gai11" }, sixian: { han: "擂茶有甜个，乜有鹹个。", pinyin: "lui11 ca11 iu24 tiam11 ge55，me55 iu24 ham11 ge55" } },
+          { id: 3, hailu: { han: "擂茶適量食，做得養生。", pinyin: "lui55 ca55 shid5 liong33 shid2，zo11 ded5 rhong53 sen53" }, sixian: { han: "擂茶適量食，做得養生。", pinyin: "lui11 ca11 siid2 liong55 siid5，zo55 ded2 iong24 sen24" } },
+          { id: 4, hailu: { han: "茶米較涼，麻仔、地豆較燥，配分佢平斯好。", pinyin: "ca55 mi24 ha11 liong55，ma55 er55、ti33 teu33 ha11 zau53，pui11 bun53 gi55 piang55 sii33 ho24" }, sixian: { han: "茶米較涼，麻仔、地豆較燥，配分佢平斯好。", pinyin: "ca11 mi31 ka55 liong11，ma11 e31、ti55 teu55 ka55 zau24，pi55 bun24 gi11 piang11 sii55 ho31" } },
+          { id: 5, hailu: { han: "擂茶做毋得醫病，做得調養，係客家智慧。", pinyin: "lui55 ca55 zo11 m55 ded5 rhi53 piang33，zo11 ded5 tiau55 rhong53，he11 hag5 ga53 zhi11 fui33" }, sixian: { han: "擂茶做毋得醫病，做得調養，係客家智慧。", pinyin: "lui11 ca11 zo55 m11 ded2 i24 piang55，zo55 ded2 tiau11 iong24，he55 hag2 ga24 zii55 fi55" } },
           { id: 6, hailu: { han: "承蒙大家。", pinyin: "shin55 mung55 tai33 ga53" }, sixian: { han: "承蒙大家。", pinyin: "siin11 mung11 tai55 ga24" } }
         ] }
       ]

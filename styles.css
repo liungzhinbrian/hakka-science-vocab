@@ -76,6 +76,7 @@ a{color:inherit}
 .topic-tabs button:hover:not(.active){color:var(--ink);background:var(--panel)}
 .topic-tabs button.active{background:#fff;color:#2b1759}
 .group-tabs{display:flex;gap:8px;flex-wrap:wrap}
+#passageTabs{flex-basis:100%}   /* 語句練習的各篇固定排在主題列的下一列 */
 .group-tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 17px;font-size:16px;font-weight:750}
 .group-tabs button small{margin-left:6px;font-size:13px;font-weight:600;opacity:.8}
 .group-tabs button:hover:not(.active){background:var(--panel-hover)}
@@ -324,13 +325,13 @@ a{color:inherit}
 }
 
 /* ══════════ 科學實驗語句練習：每句一列，字級跟著螢幕高度走，8 句左右可以一個畫面看完 ══════════ */
-.reading-view{--rl:clamp(52px,calc((100vh - 292px) / 8),96px);max-width:1180px;margin:0 auto;width:100%}
+.reading-view{--rl:clamp(47px,calc((100vh - 342px) / var(--n,8)),96px);max-width:1180px;margin:0 auto;width:100%}
 .reading-head{display:flex;align-items:center;gap:14px;margin:0 0 8px;flex-wrap:wrap}
 .reading-head h2{margin:0;font-size:clamp(20px,2.2vw,28px);letter-spacing:.04em}
 .reading-dialect{padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted)}
 .reading-full-box{margin-left:auto}
 .reading-full{padding:8px 22px!important;font-size:17px!important;background:var(--amber)!important;border-color:var(--amber)!important;color:var(--on-amber)!important;font-weight:800!important}
-.reading-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.reading-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .reading-lines li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;min-height:calc(var(--rl) - 5px);padding:3px 16px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:var(--panel)}
 .reading-n{width:1.9em;height:1.9em;display:grid;place-items:center;border-radius:50%;background:var(--panel-inset);color:var(--muted);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .reading-text{display:flex;flex-direction:column;min-width:0}
