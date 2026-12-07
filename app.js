@@ -254,7 +254,7 @@
     $('readingView').style.setProperty('--n', Math.max(p.lines.length, 5));   // 列高依句數分配：句數少的篇字大一些，句數多的篇也盡量排進一個畫面
     $('readingDialect').textContent = DIALECTS[state.dialect];
     const full = readKey(p.id, 'full', state.dialect);
-    $('readingFull').innerHTML = full ? `<button type="button" class="audio-btn reading-full" data-audio-key="${esc(full)}" title="從頭到尾播放整篇"><span aria-hidden="true">▶</span> 聆聽全文</button>` : '';
+    $('readingFull').innerHTML = (p.image ? '<button type="button" class="reading-image-btn" id="readingImageBtn" data-reading-image="1" title="顯示這一篇的教材圖">顯示教材圖文</button>' : '') + (!full ? '' : `<button type="button" class="audio-btn reading-full" data-audio-key="${esc(full)}" title="從頭到尾播放整篇"><span aria-hidden="true">▶</span> 聆聽全文</button>`);
     $('readingLines').innerHTML = p.lines.map(line => {
       const entry = line[state.dialect], key = readKey(p.id, String(line.id).padStart(2, '0'), state.dialect);
       return `<li><span class="reading-n">${esc(line.id)}</span><div class="reading-text"><span class="reading-han" lang="hak">${esc(entry ? entry.han : '')}</span><span class="pinyin" lang="hak">${esc(entry ? formatPinyin(entry.pinyin, state.dialect) : '')}</span></div>`
@@ -332,22 +332,32 @@
     $('extraNotice').innerHTML = (extras.notice || []).map(line => `<p>${esc(line)}</p>`).join('');
     $('extraGrid').innerHTML = extras.items.map((item, i) => `<button type="button" class="extra-card" data-extra-open="${i}"><img src="${esc(asset(item.thumb || item.src))}" alt="" loading="lazy"><strong>${esc(item.title)}</strong>${item.time ? `<small>${esc(item.time)}</small>` : ''}</button>`).join('');
   }
-  let viewerIndex = -1;
-  function showViewer(i) {
-    const items = topic().extras ? topic().extras.items : []; if (!items.length) return;
+  let viewerIndex = -1, viewerSource = 'extra';
+  // 檢視視窗的內容有兩種來源：補充區的參考圖（多張，可左右換），以及語句練習各篇的教材圖（一篇一張，放大顯示）。
+  function viewerItems() {
+    if (viewerSource === 'reading') { const p = (topic().passages || [])[state.passage]; return p && p.image ? [{ title: p.title, src: p.image, alt: `${p.title}教材圖`, full: readKey(p.id, 'full', state.dialect) }] : []; }
+    return topic().extras ? topic().extras.items : [];
+  }
+  function showViewer(i, source) {
+    if (source) viewerSource = source;
+    const items = viewerItems(); if (!items.length) return;
     viewerIndex = (i + items.length) % items.length;
     const item = items[viewerIndex];
     $('viewerTitle').textContent = item.title;
-    $('viewerMeta').textContent = [item.time, `第${viewerIndex + 1}／${items.length}張`].filter(Boolean).join('　');
+    const single = items.length === 1, box = document.querySelector('.viewer');
+    $('viewerMeta').textContent = [item.time, single ? '' : `第${viewerIndex + 1}／${items.length}張`].filter(Boolean).join('　');
+    box.classList.toggle('single', single); box.classList.toggle('wide', viewerSource === 'reading');   // 只有一張時不顯示上一張／下一張
+    $('viewerAudio').innerHTML = item.full ? `<button type="button" class="audio-btn reading-full" data-audio-key="${esc(item.full)}" title="從頭到尾播放整篇"><span aria-hidden="true">▶</span> 聆聽全文</button>` : '';
     const note = $('viewerNote'); note.hidden = !item.note; note.textContent = item.note || '';
     document.querySelector('.viewer').classList.toggle('has-note', Boolean(item.note));
-    const img = $('viewerImg'); img.src = asset(item.src); img.alt = `${item.title}示意圖`;
+    const img = $('viewerImg'); img.src = asset(item.src); img.alt = item.alt || `${item.title}示意圖`;
     $('viewerOverlay').hidden = false;
   }
   function closeViewer() {
     if ($('viewerOverlay').hidden) return;
-    $('viewerOverlay').hidden = true; $('viewerImg').removeAttribute('src');
-    document.querySelector(`[data-extra-open="${viewerIndex}"]`)?.focus();
+    $('viewerOverlay').hidden = true; $('viewerImg').removeAttribute('src'); $('viewerAudio').innerHTML = '';
+    if (viewerSource === 'reading') { stopAudio(); $('readingImageBtn')?.focus(); viewerSource = 'extra'; }
+    else document.querySelector(`[data-extra-open="${viewerIndex}"]`)?.focus();
     viewerIndex = -1;
   }
 
@@ -393,6 +403,7 @@
     // 用鍵盤操作（e.detail 為 0）時不移動焦點，維持原本的操作位置。
     const refocus = () => { if (e.detail > 0 && state.view === 'card' && !state.showAll) $('revealBtn').focus({ preventScroll: true }); };
     if (t.dataset.viewer) { if (t.dataset.viewer === 'close') closeViewer(); else showViewer(viewerIndex + (t.dataset.viewer === 'next' ? 1 : -1)); return; }
+    if (t.dataset.readingImage) { showViewer(0, 'reading'); document.querySelector('[data-viewer="close"]').focus(); return; }
     if (t.dataset.extraOpen) { showViewer(Number(t.dataset.extraOpen)); document.querySelector('[data-viewer="close"]').focus(); return; }
     if (t.id === 'extraBtn') { state.view = state.view === 'extra' ? 'card' : 'extra'; render(); return; }
     if (t.dataset.audioKey) { playAudio(t.dataset.audioKey, t); refocus(); return; }
@@ -426,6 +437,7 @@
   document.addEventListener('keydown', e => {
     if (!$('viewerOverlay').hidden) {
       if (e.key === 'Escape') closeViewer();
+      else if (viewerItems().length < 2) return;
       else if (e.key === 'ArrowLeft') { e.preventDefault(); showViewer(viewerIndex - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); showViewer(viewerIndex + 1); }
       return;

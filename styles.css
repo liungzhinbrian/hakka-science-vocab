@@ -166,6 +166,15 @@ a{color:inherit}
 .viewer.has-note .viewer-stage img{max-height:calc(96vh - 240px)}
 .viewer-nav{flex:none;width:46px;height:64px;border:1px solid var(--dialog-line);border-radius:12px;background:#ece6f8;color:var(--dialog-ink);font-size:30px;line-height:1}
 .viewer-nav:hover{background:#ddd3f3}
+.viewer-tools{display:flex;align-items:center;gap:12px;flex:none}
+.viewer.single .viewer-nav{display:none}
+.viewer.single .viewer-meta:empty{display:none}
+/* 語句練習的教材圖：盡量放大（圖是 4:3），寬度由可用高度反推 */
+.viewer.wide{width:min(96vw,calc((100vh - 112px) * 1.3333 + 28px));max-height:calc(100vh - 30px);overflow:hidden;padding:10px 14px 12px;gap:6px}
+.viewer.wide .dialog-top{padding-bottom:5px}
+.viewer.wide h2{font-size:20px}
+.viewer.wide .viewer-stage img{max-width:100%;max-height:calc(100vh - 112px)}
+.viewer.wide .reading-full{padding:6px 18px!important;font-size:16px!important}
 
 /* ── 頁尾 ── */
 .foot{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:8px clamp(14px,3vw,36px) 22px;font-size:12px;text-shadow:0 1px 3px rgba(40,0,90,.75)}
@@ -329,7 +338,9 @@ a{color:inherit}
 .reading-head{display:flex;align-items:center;gap:14px;margin:0 0 8px;flex-wrap:wrap}
 .reading-head h2{margin:0;font-size:clamp(20px,2.2vw,28px);letter-spacing:.04em}
 .reading-dialect{padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted)}
-.reading-full-box{margin-left:auto}
+.reading-full-box{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reading-image-btn{padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:17px;font-weight:750}
+.reading-image-btn:hover{background:var(--panel-hover)}
 .reading-full{padding:8px 22px!important;font-size:17px!important;background:var(--amber)!important;border-color:var(--amber)!important;color:var(--on-amber)!important;font-weight:800!important}
 .reading-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .reading-lines li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;min-height:calc(var(--rl) - 5px);padding:3px 16px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:var(--panel)}
