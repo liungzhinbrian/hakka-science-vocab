@@ -29,9 +29,10 @@ window.VOCAB_DATA = {
   school: "國立竹東高級中學",
   course: "多元選修「生活中的科學」",
   term: "115 學年度第一學期　客語結合十二年國教校訂課程",
-  teachers: "授課教師：葉鈞喬老師、黃勤展老師",
-  credit: "網頁編修／客華校訂／語音資料：曾櫳震老師",
-  version: "V2.4.2",   // 每次改版請更新，並在 CHANGELOG.md 與 versions.html 各加一筆
+  teachers: "授課教師：黃勤展老師、葉鈞喬老師",
+  credit: "網頁編修／客華校訂／客語語音錄製與校訂：曾櫳震老師",
+  advisor: "客語指導：賴興源老師",
+  version: "V2.4.3",   // 每次改版請更新，並在 CHANGELOG.md 與 versions.html 各加一筆
   legend: [
     "客語漢字：優先使用教育部客語推薦用字表之漢字，若無則從俗暫用。",
     "客語拼音：以教育部辭典為主。資料以調值記錄，網站可切換顯示調值或調型符號。",
@@ -739,7 +740,7 @@ window.VOCAB_DATA = {
           { id: 1, hailu: { han: "擂鉢，茶米倒落去；擂棍，磨粉。", pinyin: "lui55 bad5，ca55 mi24 do24 log2 hi11；lui55 gun11，mo55 fun24" }, sixian: { han: "擂鉢，茶米倒落去；擂棍，磨粉。", pinyin: "lui11 bad2，ca11 mi31 do31 log5 hi55；lui11 gun55，mo11 fun31" } },
           { id: 2, hailu: { han: "加入麻仔，擂出油，萃取。", pinyin: "ga53 ngib2 ma55 er55，lui55 chud5 rhiu55，cui11 ci24" }, sixian: { han: "加入麻仔，擂出油，萃取。", pinyin: "ga24 ngib5 ma11 e31，lui11 cud2 iu11，cui55 qi31" } },
           { id: 3, hailu: { han: "地豆、抹茶粉，四種材料，擂，客家精神。", pinyin: "ti33 teu33、mad5 ca55 fun24，si11 zhung24 coi55 liau33，lui55，hag5 ga53 zin53 shin55" }, sixian: { han: "地豆、抹茶粉，四種材料，擂，客家精神。", pinyin: "ti55 teu55、mad2 ca11 fun31，xi55 zung31 coi11 liau55，lui11，hag2 ga24 jin24 siin11" } },
-          { id: 4, hailu: { han: "滾水，沖，攪攪仔。", pinyin: "gun24 shui24，chung53，giau53 giau53 er55" }, sixian: { han: "滾水，沖，攪攪仔。", pinyin: "gun31 sui31，cung24，giau11 giau11 e31" } },
+          { id: 4, hailu: { han: "滾水，沖，攪攪仔。", pinyin: "gun24 shui24，cung55，giau53 giau53 er55" }, sixian: { han: "滾水，沖，攪攪仔。", pinyin: "gun31 sui31，cung24，giau11 giau11 e31" } },
           { id: 5, hailu: { han: "濾紙，樣本完成。", pinyin: "li33 zhi24，rhong33 bun24 van55 shin55" }, sixian: { han: "濾紙，樣本完成。", pinyin: "li55 zii31，iong55 bun31 van11 siin11" } },
           { id: 6, hailu: { han: "承蒙大家。", pinyin: "shin55 mung55 tai33 ga53" }, sixian: { han: "承蒙大家。", pinyin: "siin11 mung11 tai55 ga24" } }
         ] },
@@ -755,7 +756,7 @@ window.VOCAB_DATA = {
           { id: 1, hailu: { han: "來買擂茶，這係杯仔。", pinyin: "loi55 mai53 lui55 ca55，lia24 he11 bui53 er55" }, sixian: { han: "來買擂茶，這係杯仔。", pinyin: "loi11 mai24 lui11 ca11，ia31 he55 bi24 e31" } },
           { id: 2, hailu: { han: "擂茶有甜个，乜有鹹个。", pinyin: "lui55 ca55 rhiu53 tiam55 gai11，me33 rhiu53 ham55 gai11" }, sixian: { han: "擂茶有甜个，乜有鹹个。", pinyin: "lui11 ca11 iu24 tiam11 ge55，me55 iu24 ham11 ge55" } },
           { id: 3, hailu: { han: "擂茶適量食，做得養生。", pinyin: "lui55 ca55 shid5 liong33 shid2，zo11 ded5 rhong53 sen53" }, sixian: { han: "擂茶適量食，做得養生。", pinyin: "lui11 ca11 siid2 liong55 siid5，zo55 ded2 iong24 sen24" } },
-          { id: 4, hailu: { han: "茶米較涼，麻仔、地豆較燥，配分佢平斯好。", pinyin: "ca55 mi24 ha11 liong55，ma55 er55、ti33 teu33 ha11 zau53，poi11 bun53 gi55 piang55 sii33 ho24" }, sixian: { han: "茶米較涼，麻仔、地豆較燥，配分佢平斯好。", pinyin: "ca11 mi31 ka55 liong11，ma11 e31、ti55 teu55 ka55 zau24，pi55 bun24 gi11 piang11 sii55 ho31" } },
+          { id: 4, hailu: { han: "茶米較涼，麻仔、地豆較燥，配分佢平斯好。", pinyin: "ca55 mi24 ha11 liong55，ma55 er55、ti33 teu33 ha11 zau53，poi11 bun53 gi55 pin55 sii33 ho24" }, sixian: { han: "茶米較涼，麻仔、地豆較燥，配分佢平斯好。", pinyin: "ca11 mi31 ka55 liong11，ma11 e31、ti55 teu55 ka55 zau24，pi55 bun24 gi11 pin11 sii55 ho31" } },
           { id: 5, hailu: { han: "擂茶做毋得醫病，做得調養，係客家智慧。", pinyin: "lui55 ca55 zo11 m55 ded5 rhi53 piang33，zo11 ded5 tiau55 rhong53，he11 hag5 ga53 zhi11 fui33" }, sixian: { han: "擂茶做毋得醫病，做得調養，係客家智慧。", pinyin: "lui11 ca11 zo55 m11 ded2 i24 piang55，zo55 ded2 tiau11 iong24，he55 hag2 ga24 zii55 fi55" } },
           { id: 6, hailu: { han: "承蒙大家。", pinyin: "shin55 mung55 tai33 ga53" }, sixian: { han: "承蒙大家。", pinyin: "siin11 mung11 tai55 ga24" } }
         ] }

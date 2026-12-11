@@ -177,8 +177,11 @@ a{color:inherit}
 .viewer.wide .reading-full{padding:6px 18px!important;font-size:16px!important}
 
 /* ── 頁尾 ── */
-.foot{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:8px clamp(14px,3vw,36px) 22px;font-size:12px;text-shadow:0 1px 3px rgba(40,0,90,.75)}
+.foot{display:flex;justify-content:space-between;gap:2px 12px;flex-wrap:wrap;padding:8px clamp(14px,3vw,36px) 14px;font-size:12px;text-shadow:0 1px 3px rgba(40,0,90,.75)}
 .foot a{text-decoration:underline}
+#footInfo{font-size:11.5px}   /* 頁尾資訊加長後略縮，讓它在 1280 寬仍排得下一列 */
+/* 較窄的視窗裡，頁尾資訊與快捷鍵提示會排成兩列；上下留白收小，整體高度才不會比原本多出一截 */
+@media(min-width:701px) and (max-width:1500px){.foot{padding-top:4px;padding-bottom:8px!important;row-gap:0}}
 
 /* ── 凡例視窗 ── */
 .micro-label{font-size:13px;font-weight:750;letter-spacing:.08em;color:var(--dialog-brand)}

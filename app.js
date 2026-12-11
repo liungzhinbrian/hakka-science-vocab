@@ -350,7 +350,8 @@
     $('viewerAudio').innerHTML = item.full ? `<button type="button" class="audio-btn reading-full" data-audio-key="${esc(item.full)}" title="從頭到尾播放整篇"><span aria-hidden="true">▶</span> 聆聽全文</button>` : '';
     const note = $('viewerNote'); note.hidden = !item.note; note.textContent = item.note || '';
     document.querySelector('.viewer').classList.toggle('has-note', Boolean(item.note));
-    const img = $('viewerImg'); img.src = asset(item.src); img.alt = item.alt || `${item.title}示意圖`;
+    const img = $('viewerImg'), src = asset(item.src); img.src = src.startsWith('data:') ? src : `${src}?v=${encodeURIComponent(DATA.version || '')}`;   // 帶版本號：同檔名換圖後不會繼續顯示舊圖
+    img.alt = item.alt || `${item.title}示意圖`;
     $('viewerOverlay').hidden = false;
   }
   function closeViewer() {
@@ -466,6 +467,6 @@
   $('siteTitle').textContent = DATA.title || '客語詞彙';
   $('siteVersion').textContent = DATA.version || '';
   document.title = [DATA.title, DATA.version].filter(Boolean).join('｜');
-  $('footInfo').textContent = [[DATA.school, DATA.course].filter(Boolean).join('　'), DATA.term, DATA.teachers, DATA.credit].filter(Boolean).join('｜');
+  $('footInfo').textContent = [[DATA.school, DATA.course].filter(Boolean).join('　'), DATA.term, DATA.teachers, DATA.credit, DATA.advisor].filter(Boolean).join('｜');
   render();
 })();
