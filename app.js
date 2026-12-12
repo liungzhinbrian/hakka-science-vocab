@@ -76,7 +76,7 @@
     const key = String(word.id).padStart(2, '0') + (alt ? '-alt' : '');
     return (set[dialect] || []).includes(key) ? `${set.dir ? set.dir + '/' : ''}${dialect}/${key}` : '';
   };
-  const audioUrl = key => (AUDIO.inline && AUDIO.inline[key]) || `${AUDIO.base}/${key}.${AUDIO.ext}`;
+  const audioUrl = key => (AUDIO.inline && AUDIO.inline[key]) || `${AUDIO.base}/${key}.${AUDIO.ext}?v=${encodeURIComponent((window.VOCAB_DATA || {}).version || '')}`;   // 帶版本號：同檔名重錄後不會繼續播舊音檔
   const audioButtons = (word, dialect) => {
     const main = audioKey(word, dialect, false), alt = audioKey(word, dialect, true);
     return (main ? `<button type="button" class="audio-btn" data-audio-key="${esc(main)}" title="播放讀音（P）"><span aria-hidden="true">▶</span> 播放</button>` : '')
