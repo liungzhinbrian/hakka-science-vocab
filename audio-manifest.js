@@ -7,6 +7,16 @@
    ─ 重錄某個詞：用同樣的檔名覆蓋舊檔即可，這份清單不用改。
    ─ 新增音檔：把檔案放進對應資料夾，並把檔名（不含 .mp3）加進下面該主題、該腔調的清單。 */
 window.VOCAB_AUDIO = {
+  // overrides：個別音檔改讀網站最外層的檔案（鍵是「資料夾/腔調/檔名」，值是最外層的檔名）。
+  // 2026-12-13：下列六個重錄音檔放在最外層；之後若已放進 assets/audio/read/ 對應的資料夾，可把這一段整個刪掉。
+  overrides: {
+    "read/hailu/3-04": "read-hailu-3-04.mp3",
+    "read/hailu/3-full": "read-hailu-3-full.mp3",
+    "read/hailu/4-04": "read-hailu-4-04.mp3",
+    "read/hailu/4-full": "read-hailu-4-full.mp3",
+    "read/sixian/4-04": "read-sixian-4-04.mp3",
+    "read/sixian/4-full": "read-sixian-4-full.mp3"
+  },
   base: "assets/audio",
   ext: "mp3",
   topics: {

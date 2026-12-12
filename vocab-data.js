@@ -32,7 +32,7 @@ window.VOCAB_DATA = {
   teachers: "授課教師：黃勤展老師、葉鈞喬老師",
   credit: "網頁編修／客華校訂／客語語音錄製與校訂：曾櫳震老師",
   advisor: "客語指導：賴興源老師",
-  version: "V2.4.5",   // 每次改版請更新，並在 CHANGELOG.md 與 versions.html 各加一筆
+  version: "V2.4.6",   // 每次改版請更新，並在 CHANGELOG.md 與 versions.html 各加一筆
   legend: [
     "客語漢字：優先使用教育部客語推薦用字表之漢字，若無則從俗暫用。",
     "客語拼音：以教育部辭典為主。資料以調值記錄，網站可切換顯示調值或調型符號。",
